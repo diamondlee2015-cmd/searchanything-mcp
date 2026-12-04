@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.diamondlee2015-cmd/searchanything-mcp",
+  "title": "SearchAnything Remote MCP",
+  "description": "Token-lean Remote MCP server for B2B domain enrichment & DoH MX/ESP email pre-flight guard.",
+  "version": "1.0.0",
+  "websiteUrl": "https://searchanything-web.vercel.app/docs#mcp",
+  "repository": {
+    "url": "https://github.com/diamondlee2015-cmd/searchanything-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://searchanything-web.vercel.app/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer sa_live_... API key for higher quotas (leave empty for free demo).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
