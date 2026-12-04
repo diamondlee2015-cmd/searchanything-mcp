@@ -1,0 +1,36 @@
+{
+  "name": "searchanything-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI & MCP connector for SearchAnything B2B Lead Enrichment, DoH MX/ESP Deliverability Guard, and Token-Lean Remote MCP Server.",
+  "type": "module",
+  "bin": {
+    "searchanything": "./bin/cli.mjs",
+    "searchanything-mcp": "./bin/mcp-stdio.mjs"
+  },
+  "files": [
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "remote-mcp",
+    "b2b-leads",
+    "email-verification",
+    "mx-check",
+    "ai-agent",
+    "cursor",
+    "claude-code",
+    "n8n"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/diamondlee2015-cmd/searchanything-mcp.git"
+  },
+  "homepage": "https://searchanything-web.vercel.app/docs#mcp",
+  "license": "MIT"
+}
