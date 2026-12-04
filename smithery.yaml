@@ -1,0 +1,18 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      searchanythingApiKey:
+        type: string
+        description: Optional SearchAnything API key (sa_live_...) for higher quotas. Leave empty for free anonymous demo (10 req/hr).
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["bin/mcp-stdio.mjs"],
+      env: config.searchanythingApiKey
+        ? { SEARCHANYTHING_API_KEY: config.searchanythingApiKey }
+        : {}
+    })
