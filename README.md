@@ -38,6 +38,39 @@ Add to `.cursor/mcp.json`, Claude Code, or your n8n MCP client:
 
 > Get a free API key (50 verified domains) at [searchanything-web.vercel.app/login](https://searchanything-web.vercel.app/login). Anonymous calls also work with hourly demo rate limits.
 
+## Claude Code & Claude Desktop Setup
+
+### Claude Code (One-Line CLI)
+
+```bash
+claude mcp add --transport http searchanything https://searchanything-web.vercel.app/api/mcp \
+  --header "Authorization: Bearer sa_live_YOUR_API_KEY"
+```
+
+### Claude Desktop (`claude_desktop_config.json`)
+
+Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
+
+```json
+{
+  "mcpServers": {
+    "searchanything": {
+      "command": "npx",
+      "args": ["-y", "searchanything-mcp"],
+      "env": {
+        "SEARCHANYTHING_API_KEY": "sa_live_YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+### Example Agent Workflow Prompts
+
+- **Lead Enrichment**: *"Use `enrich_company_domain` on `shopify.com` and return only the verified B2B contact email, MX deliverability, and ESP provider."*
+- **Outbound Pre-Flight**: *"Before sending outreach, run `verify_email_preflight` on `sales@shopify.com`, `legal@shopify.com`, and `test@mailinator.com` and filter out blocked targets."*
+- **Zero-Scrape DNS Check**: *"Run `check_domain_mx` on `stripe.com` to verify SPF, DMARC, and whether they use a strict enterprise SEG."*
+
 ## Local `stdio` Bridge (Optional)
 
 For MCP hosts that only support local `stdio` transport:
