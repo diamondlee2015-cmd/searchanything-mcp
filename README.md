@@ -47,7 +47,7 @@ For MCP hosts that only support local `stdio` transport:
   "mcpServers": {
     "searchanything": {
       "command": "npx",
-      "args": ["-y", "github:diamondlee2015-cmd/searchanything-mcp"],
+      "args": ["-y", "searchanything-mcp"],
       "env": {
         "SEARCHANYTHING_API_KEY": "sa_live_YOUR_API_KEY"
       }
@@ -60,16 +60,16 @@ For MCP hosts that only support local `stdio` transport:
 
 ```bash
 # List available Remote MCP tools
-node bin/cli.mjs tools
+npx -y -p searchanything-mcp searchanything tools
 
 # Enrich a public company domain (token-lean JSON)
-node bin/cli.mjs enrich stripe.com
+npx -y -p searchanything-mcp searchanything enrich stripe.com
 
 # Pre-flight deliverability check before outreach
-node bin/cli.mjs preflight sales@stripe.com legal@acme.com temp@mailinator.com
+npx -y -p searchanything-mcp searchanything preflight sales@stripe.com legal@acme.com temp@mailinator.com
 
 # Fast DoH MX / SPF / DMARC check
-node bin/cli.mjs mx stripe.com
+npx -y -p searchanything-mcp searchanything mx stripe.com
 ```
 
 ## Disclaimer
