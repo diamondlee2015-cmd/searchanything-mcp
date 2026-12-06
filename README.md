@@ -105,6 +105,42 @@ npx -y -p searchanything-mcp searchanything preflight sales@stripe.com legal@acm
 npx -y -p searchanything-mcp searchanything mx stripe.com
 ```
 
+## Error Codes & Rate Limits
+
+### Rate Limits & Fair Metering
+
+| Tier | Limit / Quota | Notes |
+| --- | --- | --- |
+| **Anonymous Demo** (no API key) | **10 requests / hour** per IP | Shared across MCP `tools/call` requests. Tier-2 browser fallback is disabled. |
+| **Free API Key** | **50 domains** | Sign up at `https://searchanything-web.vercel.app/login`. |
+| **Credit Metering (`tools/call`)** | `enrich_company_domain`: 1 credit *only when signal is found*<br>`verify_email_preflight`: `ceil(targets / 10)` credits<br>`check_domain_mx`: 0 credits | Empty/no-signal enrichments cost 0 credits. |
+
+### MCP Tool Error Codes (`isError: true`)
+
+When a tool call fails, the MCP server returns `isError: true` with a JSON payload `{ "error": "...", "code": "..." }`:
+
+| Code | Meaning | Resolution |
+| --- | --- | --- |
+| `AUTH_INVALID` | Invalid or malformed `SEARCHANYTHING_API_KEY` | Verify your `sa_live_...` key in `Authorization: Bearer` or `SEARCHANYTHING_API_KEY`. |
+| `ANON_RATE_LIMIT` | Anonymous demo limit reached (10 req/hr) | Set `SEARCHANYTHING_API_KEY` (free 50-domain key at `/login`) or wait for the 1-hour window to reset. |
+| `QUOTA_EXCEEDED` | Account domain quota exhausted | Top up with a Prepaid Pack or upgrade at `/pricing`. |
+| `INVALID_ARGS` | Missing or invalid `domain` / `targets` (1–20 items) | Check required parameters against `tools/list` schema. |
+| `UNKNOWN_TOOL` | Unsupported tool name | Use `enrich_company_domain`, `verify_email_preflight`, or `check_domain_mx`. |
+| `TOOL_ERROR` | Target rejected or upstream failure | Returned for blocked personal social-media domains, private/SSRF IPs, or 10s live-fetch timeouts. |
+
+### JSON-RPC Transport Errors
+
+- `-32700` (HTTP `400`): Invalid JSON request body.
+- `-32601` (HTTP `200`): Unsupported JSON-RPC method (supported: `initialize`, `notifications/initialized`, `ping`, `tools/list`, `tools/call`).
+
+### `verify_email_preflight` Verdict Codes
+
+- `SAFE_TO_SEND` (`safe: true`): Valid MX and no high-risk role or disposable flag.
+- `THROTTLE_ENTERPRISE_GATEWAY` (`safe: true`): Protected by strict enterprise SEG (e.g., Mimecast/Proofpoint); throttle send rate.
+- `BLOCK_HIGH_RISK_ROLE` (`safe: false`): High-risk role prefix (`legal@`, `dpo@`, `abuse@`, `noreply@`, etc.).
+- `BLOCK_DISPOSABLE_OR_PARKED` (`safe: false`): Disposable email provider or parked DNS.
+- `BLOCK_INVALID_OR_NO_MX` (`safe: false`): Invalid syntax or domain has no deliverable MX records.
+
 ## Disclaimer
 
 Live web enrichment and DNS/MX checks depend on public source availability and query scope. Results are provided "as is" without guarantee of specific lead volume, deliverability, or commercial outcomes. See [Terms of Service](https://searchanything-web.vercel.app/terms).
